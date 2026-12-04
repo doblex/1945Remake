@@ -33,7 +33,7 @@ typedef struct
     list_t islands;
     float island_spawn_percent;
 
-} Background_t ;
+} Background_t;
 
 static Background_t background;
 

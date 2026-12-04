@@ -3,6 +3,12 @@
 
 #include "raylib\raylib.h"
 
+#define DIRECTION_UP (Vector2) {0, -1}
+#define DIRECTION_DOWN (Vector2) {0, 1}
+#define DIRECTION_LEFT (Vector2) {-1, 0}
+#define DIRECTION_RIGHT (Vector2) {1, 0}
+#define DIRECTION_STATIONARY (Vector2) {0, 0}
+
 typedef struct
 {
     Texture2D texture;

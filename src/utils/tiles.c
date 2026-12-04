@@ -29,13 +29,13 @@ void tile_move(tile_t* tile, float deltatime)
     tile->draw_position.y = current_pos.y;
 }
 
-void tile_change_movement(tile_t* tile,  Vector2 movement_direction, float movement_speed)
+void tile_change_movement(tile_t* tile, Vector2 movement_direction, float movement_speed)
 {
     tile->movement_direction = movement_direction;
     tile->movement_speed = movement_speed;
 }
 
-void tile_tp(tile_t* tile,  Vector2 position)
+void tile_tp(tile_t* tile, Vector2 position)
 {
     tile->draw_position.x = position.x;
     tile->draw_position.y = position.y;

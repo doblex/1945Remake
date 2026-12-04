@@ -1,5 +1,6 @@
 #include "game.h"
 #include "background.h"
+#include "player.h"
 
 #include "raylib\raylib.h"
 
@@ -38,6 +39,7 @@ int GameLoop()
 
     //init
     BackgroundInit(atlasTexture);
+    PlayerInit(atlasTexture);
     
 
     // Main game loop
@@ -50,6 +52,7 @@ int GameLoop()
         // Update
         //----------------------------------------------------------------------------------
         BackgroundUpdate(deltatime);
+        PlayerUpdate(deltatime);
 
         //----------------------------------------------------------------------------------
 
@@ -57,12 +60,14 @@ int GameLoop()
         //----------------------------------------------------------------------------------
         BeginDrawing();
             BackgroundDraw();
+            PlayerDraw();
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
 
     //Unload
     BackgroundUnload();
+    PlayerUnload();
 
     return EXIT_CODE_SUCCESS;
 }

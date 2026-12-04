@@ -8,9 +8,4 @@ void InitGameLoopSounds();
 void InitGameLoop();
 int GameLoop();
 
-
-
-void BackGroundSetup();
-void BackGroundUpdate();
-
 #endif // GAME_H
