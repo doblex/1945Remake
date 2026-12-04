@@ -1,5 +1,5 @@
-#include "screen.h"
-#include "raylib.h"
+#include "mainmenu.h"
+#include "raylib\raylib.h"
 
 void ShowSplashScreen(void)
 {
@@ -43,7 +43,7 @@ NextGameScreen ShowMainMenu(void)
     const int totalOptions = 3;
     int selectedOption = 0;
 
-    char* options[3] = { "Start Game", "Options", "Exit" };
+    char* options[3] = { "Start Game", "Exit" };
 
     NextGameScreen nextScreen = TITLE;
 
@@ -67,22 +67,16 @@ NextGameScreen ShowMainMenu(void)
                 nextScreen = GAMEPLAY;
                 break;
             case 1:
-                // Handle options
-                break;
-            case 2:
                 nextScreen = EXIT;
                 break;
         }
-        
-            
-
         
         //----------------------------------------------------------------------------------
 
         // Draw
         //----------------------------------------------------------------------------------
         BeginDrawing();
-        ClearBackground(BLACK);
+            ClearBackground(BLACK);
 
             DrawText("MAIN MENU", 300, 100, 50, RAYWHITE);
 

@@ -1,83 +1,83 @@
-#include "raylib.h"
-#include <stdio.h>
+#include "raylib/raylib.h"
+#include "utils/exitCodes.h"
+#include "utils/enums.h"
+#include "utils/const.h"
+#include "mainmenu.h"
+#include "game.h"
 
-#include "screen.h"
+
+bool InitGame(ExitCode exitCode)
+{
+    exitCode = EXIT_CODE_SUCCESS;
+    const int screenWidth = SCREEN_WIDTH;
+    const int screenHeight = SCREEN_HEIGHT;
+
+    const char* appDir = GetApplicationDirectory();
+    TraceLog(LOG_INFO, "App directory: %s", appDir);
+
+    ChangeDirectory(appDir);
+
+    InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+
+    SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
+
+    return true; // Return true to indicate successful initialization
+}
+
+bool MainLoop(ExitCode exitCode)
+{
+    ShowSplashScreen();
+
+        NextGameScreen nextScreen = ShowMainMenu();
+
+    while (nextScreen != EXIT)
+    {
+        switch (nextScreen)
+        {
+            case GAMEPLAY:
+                TraceLog(LOG_INFO, "Next screen: GAMEPLAY");
+                GameLoop();
+                break;
+            case EXIT:
+                TraceLog(LOG_INFO, "Next screen: EXIT");
+                CloseWindow();
+                return EXIT_CODE_SUCCESS;
+                break;
+            default:
+                TraceLog(LOG_INFO, "Default case reached in MainLoop, exiting.");
+                CloseWindow();
+                return EXIT_CODE_ERROR;
+                break;
+        }
+
+        nextScreen = ShowMainMenu();
+    }
+
+    return EXIT_CODE_SUCCESS;
+}
+
 
 //------------------------------------------------------------------------------------
 // Program main entry point
 //------------------------------------------------------------------------------------
 int main(void)
 {
+    ExitCode exitCode = EXIT_CODE_SUCCESS;
+
     // Initialization
     //--------------------------------------------------------------------------------------
-    const int screenWidth = 800;
-    const int screenHeight = 450;
-
-    const char* appDir = GetApplicationDirectory();
-    TraceLog(LOG_INFO, "App directory: %s", appDir);
-
-    //ChangeDirectory(appDir);
-
-    InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
-
-    SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
+    if (!InitGame(exitCode))
+    {
+        TraceLog(LOG_ERROR, "Failed to initialize the game.");
+        return EXIT_CODE_INIT_FAILED;
+    }
     //--------------------------------------------------------------------------------------
 
-
-    ShowSplashScreen();
-
-    NextGameScreen nextScreen = ShowMainMenu();
-
-    switch(nextScreen)
+     if(!MainLoop(exitCode))
     {
-        case TITLE:
-            TraceLog(LOG_INFO, "Next screen: TITLE");
-            break;
-        case GAMEPLAY:
-            TraceLog(LOG_INFO, "Next screen: GAMEPLAY");
-            break;
-        case EXIT:
-            TraceLog(LOG_INFO, "Next screen: EXIT");
-            CloseWindow();
-            return 0;
-            break;
-        default:
-            TraceLog(LOG_WARNING, "Unknown next screen");
-            break;
+        TraceLog(LOG_ERROR, "Failed to run the main loop.");
+        return EXIT_CODE_MAIN_LOOP_FAILED;
     }
 
-
-    char title[100];
-    float elapsedTime;
-    // Main game loop
-    while (!WindowShouldClose())    // Detect window close button or ESC key
-    {
-        // Update
-        //----------------------------------------------------------------------------------
-        
-        float deltaTime = GetFrameTime();
-        elapsedTime += deltaTime; 
-        int fps = GetFPS();
-        
-        sprintf(title,"Deltatime: %f - FPS: %d", deltaTime, fps);
-        SetWindowTitle(title);
-
-        //----------------------------------------------------------------------------------
-
-        // Draw
-        //----------------------------------------------------------------------------------
-        BeginDrawing();
-            ClearBackground(BLACK);
-            DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
-
-        EndDrawing();
-        //----------------------------------------------------------------------------------
-    }
-
-    // De-Initialization
-    //--------------------------------------------------------------------------------------
-    CloseWindow();        // Close window and OpenGL context
-    //--------------------------------------------------------------------------------------
-
-    return 0;
+    return exitCode;
 }

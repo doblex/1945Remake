@@ -1,7 +1,7 @@
-#include "enums.h"
-
 #ifndef SCREEN_H
 #define SCREEN_H
+
+#include "utils/enums.h"
 
 void ShowSplashScreen(void);
 
