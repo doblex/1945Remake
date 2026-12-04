@@ -34,23 +34,22 @@ typedef enum
 } SpriteID;
 
 static const Rectangle sprite_rects[SPRITE_COUNT] = {
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  0, 0, 0, 0 }, // Player
-    {  269, 368, SPRITE_SIZE_32 - 2, SPRITE_SIZE_32 - 2}, // SPRITE_BG_WATER1
-    {  302, 368, SPRITE_SIZE_32 - 2, SPRITE_SIZE_32 - 2}, // SPRITE_BG_WATER2
+    {  302, 104, SPRITE_SIZE_64, SPRITE_SIZE_64}, // SPRITE_PLAYER1
+    {  302, 170, SPRITE_SIZE_64, SPRITE_SIZE_64}, // SPRITE_PLAYER2
+    {  302, 236, SPRITE_SIZE_64, SPRITE_SIZE_64}, // SPRITE_PLAYER3
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_PLANE1
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_PLANE2
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_PLANE3
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_BOAT1
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_BOAT2
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_BOAT3
+    {  0, 0, 0, 0 }, // SPRITE_ENEMY_BOSS
+    {  268, 367, SPRITE_SIZE_32, SPRITE_SIZE_32}, // SPRITE_BG_WATER1
+    {  301, 367, SPRITE_SIZE_32, SPRITE_SIZE_32}, // SPRITE_BG_WATER2
     {  103, 499, SPRITE_SIZE_64 , SPRITE_SIZE_64 }, // SPRITE_BG_ISLE1
     {  168, 499, SPRITE_SIZE_64 , SPRITE_SIZE_64 }, // SPRITE_BG_ISLE2
     {  233, 499, SPRITE_SIZE_64 , SPRITE_SIZE_64 }, // SPRITE_BG_ISLE3
-    {  0, 0, 0, 0 } // Player
-    
+    {  0, 0, 0, 0 } // SPRITE_PROJECTILE
 };
 
 typedef enum Rotation
