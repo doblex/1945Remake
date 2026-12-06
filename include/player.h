@@ -3,10 +3,9 @@
 
 #include "raylib\raylib.h"
 
-#include "utils\tiles.h"
-#include "utils\texture_utils.h"
+#include "utils\gamedata.h"
 
-void PlayerInit(Texture2D atlas);
+void PlayerInit(Game_t* game_data_ptr);
 
 void PlayerUpdate(float deltatime);
 
@@ -14,20 +13,6 @@ void PlayerDraw();
 
 void PlayerUnload();
 
-typedef struct
-{   
-    Texture2D atlas;
-
-    Rectangle draw_pos;
-
-    SpriteID current_texture;
-
-    tile_t* plane_tile;
-
-    float plane_speed;
-
-} Player_t;
-
-static Player_t player;
+static Game_t* game_data;
 
 #endif //PLAYER_H

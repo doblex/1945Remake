@@ -8,38 +8,43 @@
 
 #include "utils\exitCodes.h"
 
-static Texture2D atlasTexture;
-
-void InitGameLoopAssets()
+void InitGameAssets(Game_t* game_data)
 {
-    atlasTexture = LoadTexture("resources/1945_atlas.png");
+    Texture2D atlas = LoadTexture("resources/1945_atlas.png");
 
-    if(atlasTexture.id == 0)
+    if(atlas.id == 0)
     {
         TraceLog(LOG_ERROR, "Failed to load texture: resources/1945_atlas.png");
         CloseWindow();
         exit(EXIT_CODE_ERROR);
     }
+
+    game_data->atlas = atlas;
 }
 
-void InitGameLoopSounds()
+void InitGameSounds(Game_t* game_data)
 {
 
 }
 
-void InitGameLoop()
+void GameUnload()
 {
-    InitGameLoopAssets();
-    InitGameLoopSounds();
+    game_data->player = NULL;
+    UnloadTexture(game_data->atlas);
+
+    free(game_data);
 }
 
 int GameLoop()
 {
-    InitGameLoop();
+    game_data = (Game_t*)malloc(sizeof(Game_t));
 
-    //init
-    BackgroundInit(atlasTexture);
-    PlayerInit(atlasTexture);
+    CHECK_INIT(InitGameAssets(game_data));
+    CHECK_INIT(InitGameSounds(game_data));
+
+    //init 
+    CHECK_INIT(BackgroundInit(game_data));
+    CHECK_INIT(PlayerInit(game_data));
     
 
     // Main game loop
@@ -52,7 +57,10 @@ int GameLoop()
         // Update
         //----------------------------------------------------------------------------------
         BackgroundUpdate(deltatime);
+        puts("BACKGROUND UPDATED");
         PlayerUpdate(deltatime);
+        puts("PLAYER UPDATED");
+
 
         //----------------------------------------------------------------------------------
 
@@ -68,6 +76,8 @@ int GameLoop()
     //Unload
     BackgroundUnload();
     PlayerUnload();
+
+    GameUnload();
 
     return EXIT_CODE_SUCCESS;
 }
