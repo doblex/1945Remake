@@ -14,6 +14,7 @@ typedef struct list
 {
     list_node_t* head;
     list_node_t* tail;
+    size_t size;
 
 } list_t;
 
