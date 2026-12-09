@@ -11,8 +11,8 @@
 
 //wave system
 #define KILLS_BEFORE_BOSS 30
-#define ENEMY_SPAWN_COOLDOWN_UP 5
-#define ENEMY_SPAWN_COOLDOWN_DOWN 2
+#define ENEMY_SPAWN_COOLDOWN_UP 2
+#define ENEMY_SPAWN_COOLDOWN_DOWN 1
 
 //rectangle utils
 #define POS_OUT_OF_BOUNDS (Rectangle) {-1,-1, SPRITE_SIZE_32, SPRITE_SIZE_32}
@@ -31,6 +31,6 @@
 
 //player
 #define PLAYER_MAX_FUEL 200
-#define PLAYER_MAX_LIFE 3
+#define PLAYER_MAX_LIFE 5
 
 #endif //CONST_H

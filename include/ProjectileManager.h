@@ -31,8 +31,8 @@ typedef struct
 } Projectile_template_t;
 
 static const Projectile_template_t projectile_templates[PROJECTILE_TEMPLATE_COUNT] = {
-    {ENEMY, SPRITE_PROJECTILE, 1, 100}, //PROJECTILE_PLAYER_BASE
-    {PLAYER, SPRITE_PROJECTILE, 1, 100} //PROJECTILE_ENEMY_BASE
+    {ENEMY, SPRITE_PROJECTILE, 2, 200}, //PROJECTILE_PLAYER_BASE
+    {PLAYER, SPRITE_ENEMY_PROJECTILE, 1, 200} //PROJECTILE_ENEMY_BASE
 };
 
 typedef struct

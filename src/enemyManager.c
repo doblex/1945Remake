@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include <math.h>
+
 #include "ProjectileManager.h"
 
 #include "utils\const.h"
@@ -24,6 +26,8 @@ void EnemyManagerInit(Game_t* game_data_ptr)
     enemy_manager->current_wave = 1;
     enemy_manager->spawn_timer = 5;
 
+    enemy_manager->noise_timer = 0;
+
     for(int i = 0; i < ENEMY_STARTING_POOL; i++)
     {
         enemy_t* enemy = (enemy_t*)malloc(sizeof(enemy_t));
@@ -42,6 +46,92 @@ void EnemyManagerInit(Game_t* game_data_ptr)
 }
 void EnemyManagerUpdate(float deltatime)
 {
+    EnemyTrySpawn(deltatime);
+
+    for(int i = 0; i < list_size(&enemy_manager->enemies); i++)
+    {
+        enemy_t* enemy = (enemy_t*)list_item_at(&enemy_manager->enemies, i);
+        tile_t* enemy_tile = enemy->tile;
+        enemy_template_t enemy_template = enemy_templates[enemy->template]; 
+
+        if(enemy->template != BOSS1 && tile_is_out_of_bounds(enemy_tile))
+        {
+            RemoveEnemy(enemy);
+            i--;
+            continue;
+        }
+
+        enemy->shoot_cooldown -= deltatime;
+
+        EnemyShoot(enemy);
+
+        enemy->texture_index = (enemy->texture_index + 1) % enemy_template.texture_count;
+        tile_change_texture(enemy_tile, sprite_rects[enemy_template.texture[enemy->texture_index]], ROTATION_0);
+
+        if(enemy->template == BOSS1)
+        {
+            MoveBoss(enemy_tile, deltatime);
+        }
+        else
+        {
+            tile_move(enemy_tile, deltatime);
+        }
+    }
+}
+
+void MoveBoss(tile_t* enemy_tile, float deltatime)
+{
+    tile_move(enemy_tile, deltatime);
+
+    Vector2 direction;
+
+    enemy_manager->noise_timer -= deltatime;
+
+    if (enemy_manager->noise_timer <= 0)
+    {
+        enemy_manager->noise_timer = 0.5f;
+        direction = (Vector2){(float)GetRandomValue(-1, 1), (float)GetRandomValue(-1, 1)};
+    }
+
+    // Bordo destro
+    if (enemy_tile->draw_position.x + enemy_tile->draw_position.width >= GetScreenWidth())
+    {
+        enemy_tile->draw_position.x = GetScreenWidth() - enemy_tile->draw_position.width;
+
+        direction = (Vector2){-1, (float)GetRandomValue(-1, 1)};
+
+        tile_change_movement(enemy_tile, direction, enemy_tile->movement_speed);
+    }
+
+    // Bordo sinistro
+    if (enemy_tile->draw_position.x <= 0)
+    {
+        enemy_tile->draw_position.x = 0;
+
+        direction = (Vector2){1, (float)GetRandomValue(-1, 1)};
+
+        tile_change_movement(enemy_tile, direction, enemy_tile->movement_speed);
+    }
+
+    // Bordo superiore
+    if (enemy_tile->draw_position.y <= 0)
+    {
+        direction = (Vector2){(float)GetRandomValue(-1, 1),1};
+
+        tile_change_movement(enemy_tile, direction, enemy_tile->movement_speed);
+    }
+
+    // Bordo inferiore
+    if (enemy_tile->draw_position.y + enemy_tile->draw_position.height >= GetScreenHeight())
+    {
+        direction = (Vector2){(float)GetRandomValue(-1, 1),-1};
+
+        tile_change_movement(enemy_tile, direction, enemy_tile->movement_speed);
+    }
+}
+
+void EnemyTrySpawn(float deltatime)
+{
     if(!enemy_manager->spawn_halted)
     {
         enemy_manager->spawn_timer -= deltatime;
@@ -53,34 +143,41 @@ void EnemyManagerUpdate(float deltatime)
         }
     }
 
-    if(enemy_manager->enemies_before_boss <= 0)
+    if(enemy_manager->enemies_before_boss <= 0 && !enemy_manager->spawn_halted)
     {
         enemy_manager->spawn_halted = true;
         enemy_manager->enemies_before_boss = KILLS_BEFORE_BOSS;
 
-        // spawn boss
+        SpawnEnemy(BOSS1);
     }
+}
 
-   for(int i = 0; i < list_size(&enemy_manager->enemies); i++)
+void EnemyShoot(enemy_t* enemy)
+{
+    tile_t* enemy_tile = enemy->tile;
+    enemy_template_t enemy_template = enemy_templates[enemy->template]; 
+
+    if(enemy->shoot_cooldown <= 0)
     {
-        enemy_t* enemy = (enemy_t*)list_item_at(&enemy_manager->enemies, i);
-        tile_t* enemy_tile = enemy->tile;
-        enemy_template_t enemy_template = enemy_templates[enemy->template]; 
+        enemy->shoot_cooldown = enemy_template.shoot_cooldown;
 
-        if(tile_is_out_of_bounds(enemy_tile))
+        if(enemy->template == BOSS1)
         {
-            RemoveEnemy(enemy);
-            i--;
-            continue;
+            int qty = enemy_template.shoot_projectile_qty;
+                
+            float angle = (360 / qty) * DEG2RAD;
+
+            for(int i = 1; i <= qty; i++)
+            {
+                Vector2 spawnPos = tile_current_center_pos(enemy_tile);
+
+                Vector2 dir = {sinf(angle * i), cosf(angle * i)};
+
+                AddNewProjectile(PROJECTILE_ENEMY_BASE, spawnPos, dir);
+            }
         }
-
-        enemy->shoot_cooldown -= deltatime;
-
-        if(enemy->shoot_cooldown <= 0)
+        else
         {
-            
-            enemy->shoot_cooldown = enemy_template.shoot_cooldown;
-
             Vector2 spawnPos;
 
             spawnPos.x = enemy_tile->draw_position.x;
@@ -89,13 +186,10 @@ void EnemyManagerUpdate(float deltatime)
             // TODO complex enemy patterns
             AddNewProjectile(PROJECTILE_ENEMY_BASE, spawnPos, DIRECTION_DOWN);
         }
-
-        // TODO changing texture every frame
-        enemy->texture_index = (enemy->texture_index + 1) % enemy_template.texture_count;
-        tile_change_texture(enemy_tile, sprite_rects[enemy_template.texture[enemy->texture_index]], ROTATION_0);
-        tile_move(enemy_tile, deltatime);
     }
 }
+
+
 void EnemyManagerDraw()
 {
     for(int i = 0; i < list_size(&enemy_manager->enemies); i++)
@@ -104,7 +198,10 @@ void EnemyManagerDraw()
         tile_t* enemy_tile = enemy->tile;
         tile_draw(enemy_tile);
     }
+
+    DrawText(TextFormat("enemies before boss: %i", enemy_manager->enemies_before_boss), 1, 1, 20, BLACK);
 }
+
 void EnemyManagerUnload()
 {
     for(int i = 0; i < list_size(&enemy_manager->enemies); i++)
@@ -162,10 +259,11 @@ void SpawnEnemy(enemy_template template)
 
     enemy->texture_index = 0;
 
-    Vector2 rnd_pos = (Vector2) {GetRandomValue(10, SCREEN_WIDTH - SPRITE_SIZE_32 - 10), 1};
+    Rectangle dimensions = sprite_rects[enemy_template.texture[enemy->texture_index]];
+    Vector2 rnd_pos = (Vector2) {GetRandomValue(10, SCREEN_WIDTH - dimensions.width - 10), 1};
 
-    tile_init(enemy_tile, game_data->atlas, GetRectangleFromVector2(rnd_pos, SPRITE_SIZE_32, SPRITE_SIZE_32));
-    tile_change_texture(enemy_tile, sprite_rects[enemy_template.texture[enemy->texture_index]], ROTATION_0);
+    tile_init(enemy_tile, game_data->atlas, GetRectangleFromVector2(rnd_pos, dimensions.width, dimensions.height));
+    tile_change_texture(enemy_tile, dimensions, ROTATION_0);
     tile_change_movement(enemy_tile, DIRECTION_DOWN, enemy_template.speed);
 
     enemy->template = template;
@@ -180,12 +278,22 @@ void DamageEnemy(enemy_t* enemy, int damage)
 {
     enemy->current_health -= damage;
 
-    if(enemy->current_health)
+    if(enemy->current_health <= 0)
     {
         // TODO add explosion
         RemoveEnemy(enemy);
-        enemy_manager->killed_enemies++;
-        enemy_manager->enemies_before_boss--;
+
+        if(enemy->template == BOSS1)
+        {
+            enemy_manager->killed_boss++;
+            enemy_manager->current_wave++;
+            enemy_manager->spawn_halted = false;
+        }
+        else
+        {
+            enemy_manager->killed_enemies++;
+            enemy_manager->enemies_before_boss--;
+        }
     }
 }
 
@@ -202,7 +310,3 @@ bool Equal_enemies(void* p1, void* p2)
 
     return v1->ID == v2->ID;
 }
-
-// TODO funzioni di spawn nemici base + spawn boss e blocco ondata
-// manca il calcolo dello sparo migliorato
-// UI

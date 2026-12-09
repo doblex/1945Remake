@@ -55,8 +55,6 @@ static const enemy_template_t enemy_templates[ENEMY_TEMPLATE_COUNT] = {
     {50, 80, boss_textures, 2 , 1 , 10, 360},   //BOSS1
 };
 
-
-
 typedef struct
 {
     size_t ID;
@@ -84,10 +82,19 @@ typedef struct
 
     float spawn_timer;
 
+    //Boss
+    float noise_timer;
+
 } enemy_Manager_t;
 
 void EnemyManagerInit(Game_t* game_data_ptr);
 void EnemyManagerUpdate(float deltatime);
+
+void EnemyTrySpawn(float deltatime);
+void EnemyShoot(enemy_t* enemy);
+
+void MoveBoss(tile_t* enemy_tile, float deltatime);
+
 void EnemyManagerDraw();
 void EnemyManagerUnload();
 void SpawnEnemy(enemy_template template);

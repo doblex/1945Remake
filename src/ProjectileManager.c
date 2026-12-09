@@ -65,14 +65,18 @@ void ProjectileManagerUpdate(float deltatime)
         }
         else
         {
-            for(int i = 0; i < list_size(game_data->enemies); i++)
+            for(int e = 0; e < list_size(game_data->enemies); e++)
             {
-                enemy_t* enemy = (enemy_t*)list_item_at(game_data->enemies, i);
+                enemy_t* enemy = (enemy_t*)list_item_at(game_data->enemies, e);
                 tile_t* enemy_tile = enemy->tile;
 
                 if(CheckCollisionRecs(projectile_tile->draw_position, enemy_tile->draw_position))
                 {
                     DamageEnemy(enemy, projectile_template.damage);
+                    ReturnProjectile(projectile);
+                    // beacause i'm changing the list as i go
+                    i--;
+                    break;
                 }
             }            
         }

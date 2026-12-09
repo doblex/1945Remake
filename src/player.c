@@ -110,14 +110,23 @@ void PlayerUpdate(float deltatime)
 
     if(IsKeyDown(KEY_SPACE) && shootingTimer <= 0)
     {
-        shootingTimer = 0.5f;
+        shootingTimer = 0.2f;
 
-        Vector2 spawnPos;
+        float projectile_width = 8;
+        const int projectileCount = 4;
 
-        spawnPos.x = game_data->player->draw_pos.x + (SPRITE_SIZE_64 - SPRITE_SIZE_32)/ 2;
-        spawnPos.y = game_data->player->draw_pos.y - 5;
+        const float center = game_data->player->draw_pos.x + (game_data->player->draw_pos.width / 4);
+        
+        for(int i = 0; i < projectileCount; i++)
+        {
+            Vector2 spawnPos;
 
-        AddNewProjectile(PROJECTILE_PLAYER_BASE, spawnPos, DIRECTION_UP);
+            spawnPos.x = center + (i - (projectileCount - 1) / 2.0f) * projectile_width;
+
+            spawnPos.y = game_data->player->draw_pos.y - (i == 0 || i == 3 ? 2 : 5);
+
+            AddNewProjectile(PROJECTILE_PLAYER_BASE, spawnPos, DIRECTION_UP);
+        }
     }
 }
 
