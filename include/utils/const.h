@@ -1,7 +1,36 @@
 #ifndef CONST_H
 #define CONST_H
 
+//screen
 #define SCREEN_WIDTH 800
 #define SCREEN_HEIGHT 450
+
+//poolers
+#define PROJECTILE_STARTING_POOL 20
+#define ENEMY_STARTING_POOL 20
+
+//wave system
+#define KILLS_BEFORE_BOSS 30
+#define ENEMY_SPAWN_COOLDOWN_UP 5
+#define ENEMY_SPAWN_COOLDOWN_DOWN 2
+
+//rectangle utils
+#define POS_OUT_OF_BOUNDS (Rectangle) {-1,-1, SPRITE_SIZE_32, SPRITE_SIZE_32}
+#define RECTANGLE_ZERO (Rectangle){0,0,0,0}
+
+//sprites
+#define SPRITE_SIZE_192 192
+#define SPRITE_SIZE_128 128
+#define SPRITE_SIZE_64 64
+#define SPRITE_SIZE_32 32
+#define SPRITE_SIZE_16 16
+#define SPRITE_SIZE_8 8
+
+#define SPRITE_PIVOT_ORIGIN {0,0}
+#define SPRITE_PIVOT_32_CENTRAL {SPRITE_SIZE_32/2, SPRITE_SIZE_32/2}
+
+//player
+#define PLAYER_MAX_FUEL 200
+#define PLAYER_MAX_LIFE 3
 
 #endif //CONST_H

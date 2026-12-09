@@ -17,7 +17,7 @@ bool InitGame(ExitCode exitCode)
 
     ChangeDirectory(appDir);
 
-    InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+    InitWindow(screenWidth, screenHeight, "1945 - alpha version");
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
 
@@ -36,7 +36,7 @@ bool MainLoop(ExitCode exitCode)
         {
             case GAMEPLAY:
                 TraceLog(LOG_INFO, "Next screen: GAMEPLAY");
-                GameLoop();
+                nextScreen = GameLoop();
                 break;
             case EXIT:
                 TraceLog(LOG_INFO, "Next screen: EXIT");

@@ -4,14 +4,20 @@
 
 #include "raylib\raymath.h"
 
+#include "ProjectileManager.h"
+
 #include "utils\const.h"
 #include "utils\tiles.h"
 #include "utils\texture_utils.h"
+
 
 void PlayerInit(Game_t* game_data_ptr)
 {
     game_data = game_data_ptr;
     game_data->player = (Player_t*)malloc(sizeof(Player_t));
+
+    game_data->player->life = PLAYER_MAX_LIFE;
+    game_data->player->fuel = PLAYER_MAX_FUEL;
 
     game_data->player->draw_pos.x = (SCREEN_WIDTH / 2) - (SPRITE_SIZE_64 / 2);
     game_data->player->draw_pos.y = SCREEN_HEIGHT - SPRITE_SIZE_64;
@@ -24,10 +30,20 @@ void PlayerInit(Game_t* game_data_ptr)
     tile_init(game_data->player->plane_tile, game_data->atlas, game_data->player->draw_pos);
     game_data->player->current_texture = SPRITE_PLAYER1;
     tile_change_texture(game_data->player->plane_tile, sprite_rects[game_data->player->current_texture], ROTATION_0);
+
+    shootingTimer = 0;
 }
 
 void PlayerUpdate(float deltatime)
 {
+    game_data->player->fuel -= deltatime;
+
+    if(game_data->player->fuel <= 0)
+    {
+        game_data->game_ended;
+        return;
+    }
+
     game_data->player->current_texture++;
 
     if(game_data->player->current_texture > SPRITE_PLAYER3)
@@ -45,7 +61,7 @@ void PlayerUpdate(float deltatime)
         if(game_data->player->plane_tile->draw_position.y > 0)
         {
             movement = Vector2Add(movement, DIRECTION_UP);
-            speed = 80.f;
+            speed = 120.f;
         }
     }
     else if(IsKeyDown(KEY_S))
@@ -53,7 +69,7 @@ void PlayerUpdate(float deltatime)
         if(game_data->player->plane_tile->draw_position.y < SCREEN_HEIGHT - SPRITE_SIZE_64)
         {
             movement = Vector2Add(movement, DIRECTION_DOWN);
-            speed = 80.f;
+            speed = 120.f;
         }
     }
     else if(IsKeyDown(KEY_A))
@@ -61,7 +77,7 @@ void PlayerUpdate(float deltatime)
         if(game_data->player->plane_tile->draw_position.x > 0)
         {
             movement = Vector2Add(movement, DIRECTION_LEFT);
-            speed = 80.f;
+            speed = 200.f;
         }
     }
     else if(IsKeyDown(KEY_D))
@@ -69,7 +85,7 @@ void PlayerUpdate(float deltatime)
         if(game_data->player->plane_tile->draw_position.x < SCREEN_WIDTH - SPRITE_SIZE_64)
         {
             movement = Vector2Add(movement, DIRECTION_RIGHT);
-            speed = 80.f;
+            speed = 200.f;
         }
     }
     else
@@ -77,7 +93,7 @@ void PlayerUpdate(float deltatime)
         if(game_data->player->plane_tile->draw_position.y < SCREEN_HEIGHT - SPRITE_SIZE_64)
         {
             movement = Vector2Add(movement, DIRECTION_DOWN);
-            speed = 40.f;
+            speed = 80.f;
         }
         else
         {
@@ -89,6 +105,20 @@ void PlayerUpdate(float deltatime)
     tile_change_movement(game_data->player->plane_tile, movement, speed);
     tile_move(game_data->player->plane_tile, deltatime);
     game_data->player->draw_pos = game_data->player->plane_tile->draw_position;
+
+    shootingTimer -= deltatime;
+
+    if(IsKeyDown(KEY_SPACE) && shootingTimer <= 0)
+    {
+        shootingTimer = 0.5f;
+
+        Vector2 spawnPos;
+
+        spawnPos.x = game_data->player->draw_pos.x + (SPRITE_SIZE_64 - SPRITE_SIZE_32)/ 2;
+        spawnPos.y = game_data->player->draw_pos.y - 5;
+
+        AddNewProjectile(PROJECTILE_PLAYER_BASE, spawnPos, DIRECTION_UP);
+    }
 }
 
 void PlayerDraw()
@@ -103,4 +133,14 @@ void PlayerUnload()
     game_data->player->plane_tile = NULL;
 
     free(game_data->player);
+}
+
+void PlayerDamage(int damage)
+{
+    game_data->player->life -= damage;
+
+    if(game_data->player->life <= 0)
+    {
+        game_data->game_ended = true;
+    }
 }

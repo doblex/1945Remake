@@ -1,6 +1,8 @@
 #ifndef TILES_H
 #define TILES_H
 
+#include <stdbool.h>
+
 #include "raylib\raylib.h"
 
 #define DIRECTION_UP (Vector2) {0, -1}
@@ -34,5 +36,9 @@ void tile_tp(tile_t* tile, Vector2 position);
 void tile_change_texture(tile_t* tile, Rectangle texture_coords, float rotation);
 
 void tile_draw(tile_t* tile);
+
+bool tile_is_out_of_bounds(tile_t* tile);
+
+Vector2 tile_current_center_pos(tile_t* tile);
 
 #endif //TILES_H

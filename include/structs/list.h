@@ -24,6 +24,8 @@ void list_add(list_t* l, void* item);
 
 void list_remove(list_t* l, list_node_t* node);
 
+void list_remove_item(list_t* l, void* item, bool (*equals)(void*, void*));
+
 bool list_is_empty(list_t* l);
 
 void list_destroy(list_t* l);

@@ -49,6 +49,22 @@ void list_remove(list_t* l, list_node_t* node)
     l->size--;
 }
 
+void list_remove_item(list_t* l, void* item, bool (*equals)(void*, void*))
+{
+    list_node_t* current = l->head;
+
+    while(current)
+    {   
+        if(equals(item, current->value))
+        {
+            list_remove(l, current);
+            return;
+        }
+
+        current = current->next;
+    }
+}
+
 bool list_is_empty(list_t* l)
 {
     return l->head == NULL;

@@ -2,7 +2,6 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "time.h"
 
 #include "raylib\raylib.h"
 
@@ -27,8 +26,6 @@ void BackgroundInit(Game_t* game_data_ptr)
     game_data->background->scroll_speed = 60.0f;
 
     game_data->background->island_spawn_percent = 15;
-
-    SetRandomSeed(time(NULL));
 
     list_init(&game_data->background->bg_rows);
     list_init(&game_data->background->islands);

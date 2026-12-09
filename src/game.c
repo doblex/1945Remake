@@ -1,6 +1,11 @@
 #include "game.h"
+
+#include <time.h>
+
 #include "background.h"
 #include "player.h"
+#include "ProjectileManager.h"
+#include "enemyManager.h"
 
 #include "raylib\raylib.h"
 
@@ -39,16 +44,23 @@ int GameLoop()
 {
     game_data = (Game_t*)malloc(sizeof(Game_t));
 
+    game_data->game_ended = false;
+
+    SetRandomSeed(time(NULL));
+
     CHECK_INIT(InitGameAssets(game_data));
     CHECK_INIT(InitGameSounds(game_data));
 
     //init 
     CHECK_INIT(BackgroundInit(game_data));
     CHECK_INIT(PlayerInit(game_data));
+    CHECK_INIT(EnemyManagerInit(game_data));
+    CHECK_INIT(ProjectileManagerInit(game_data));
+    
     
 
     // Main game loop
-    while (!WindowShouldClose())
+    while (!WindowShouldClose() && !(game_data->game_ended))
     {
         ClearBackground(BLACK);
 
@@ -57,9 +69,9 @@ int GameLoop()
         // Update
         //----------------------------------------------------------------------------------
         BackgroundUpdate(deltatime);
-        puts("BACKGROUND UPDATED");
         PlayerUpdate(deltatime);
-        puts("PLAYER UPDATED");
+        EnemyManagerUpdate(deltatime);
+        ProjectileManagerUpdate(deltatime);
 
 
         //----------------------------------------------------------------------------------
@@ -69,6 +81,8 @@ int GameLoop()
         BeginDrawing();
             BackgroundDraw();
             PlayerDraw();
+            EnemyManagerDraw();
+            ProjectileManagerDraw();
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
@@ -76,6 +90,8 @@ int GameLoop()
     //Unload
     BackgroundUnload();
     PlayerUnload();
+    EnemyManagerUnload();
+    ProjectileManagerUnload();
 
     GameUnload();
 

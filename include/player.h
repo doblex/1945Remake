@@ -11,6 +11,10 @@ void PlayerDraw();
 
 void PlayerUnload();
 
+void PlayerDamage(int damage);
+
 static Game_t* game_data;
+
+static float shootingTimer;
 
 #endif //PLAYER_H

@@ -58,3 +58,20 @@ void tile_draw(tile_t* tile)
         tile->tint
     );
 }
+
+bool tile_is_out_of_bounds(tile_t* tile)
+{
+    if(tile->draw_position.x < 0) return true;
+    if(tile->draw_position.x > SCREEN_WIDTH) return true;
+    if(tile->draw_position.y < 0) return true;
+    if(tile->draw_position.y > SCREEN_HEIGHT) return true;
+
+    return false;
+}
+
+Vector2 tile_current_center_pos(tile_t* tile)
+{
+    Vector2 base = (Vector2) {tile->draw_position.x, tile->draw_position.y};
+    Vector2 offset = (Vector2) {tile->draw_position.width / 2 , tile->draw_position.height / 2};
+    return Vector2Add(base, offset);
+}

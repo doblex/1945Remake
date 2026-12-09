@@ -5,6 +5,7 @@
 
 #include "structs\list.h"
 
+#include "utils\enums.h"
 #include "utils\tiles.h"
 #include "utils\texture_utils.h"
 
@@ -35,14 +36,23 @@ typedef struct
 
     tile_t* plane_tile;
 
+    int life;
+
+    float fuel;
+
 } Player_t;
+
 
 typedef struct 
 {
     Player_t* player;
     Texture2D atlas;
 
+    list_t* enemies;
+
     Background_t* background;
+
+    bool game_ended;
 
 }Game_t;
 
