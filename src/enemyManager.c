@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "ProjectileManager.h"
+#include "powerupManager.h"
 
 #include "utils\const.h"
 
@@ -280,7 +281,7 @@ void DamageEnemy(enemy_t* enemy, int damage)
 
     if(enemy->current_health <= 0)
     {
-        // TODO add explosion
+        TrySpawnPowerUp(tile_current_center_pos(enemy->tile));
         RemoveEnemy(enemy);
 
         if(enemy->template == BOSS1)

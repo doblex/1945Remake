@@ -9,6 +9,7 @@
 //poolers
 #define PROJECTILE_STARTING_POOL 20
 #define ENEMY_STARTING_POOL 20
+#define POWERUPS_STARTING_POOL 5
 
 //wave system
 #define KILLS_BEFORE_BOSS 30

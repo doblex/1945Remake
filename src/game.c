@@ -7,6 +7,7 @@
 #include "ProjectileManager.h"
 #include "enemyManager.h"
 #include "uiManager.h"
+#include "powerupManager.h"
 
 #include "raylib\raylib.h"
 
@@ -58,6 +59,7 @@ int GameLoop()
     CHECK_INIT(EnemyManagerInit(game_data));
     CHECK_INIT(ProjectileManagerInit(game_data));
     CHECK_INIT(UIManagerInit(game_data));
+    CHECK_INIT(PowerupManagerInit(game_data));
     
     
 
@@ -75,6 +77,7 @@ int GameLoop()
         EnemyManagerUpdate(deltatime);
         ProjectileManagerUpdate(deltatime);
         UIManagerUpdate(deltatime);
+        PowerupManagerUpdate(deltatime);
 
 
         //----------------------------------------------------------------------------------
@@ -87,6 +90,7 @@ int GameLoop()
             EnemyManagerDraw();
             ProjectileManagerDraw();
             UIManagerDraw();
+            PowerupManagerDraw();
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
@@ -97,6 +101,7 @@ int GameLoop()
     EnemyManagerUnload();
     ProjectileManagerUnload();
     UIManagerUnload();
+    PowerupManagerUnload();
 
     GameUnload();
 
