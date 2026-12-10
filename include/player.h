@@ -16,5 +16,7 @@ void PlayerDamage(int damage);
 static Game_t* game_data;
 
 static float shootingTimer;
+static float immunity_frames;
+static bool  plane_drawn_last_frame;
 
 #endif //PLAYER_H

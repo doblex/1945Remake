@@ -58,51 +58,63 @@ void PlayerUpdate(float deltatime)
     Vector2 movement = Vector2Zero();
     float speed = 0.f;
 
-    if(IsKeyDown(KEY_W))
+    if(immunity_frames <= 0)
     {
-        if(game_data->player->plane_tile->draw_position.y > 0)
+        if(IsKeyDown(KEY_W))
         {
-            movement = Vector2Add(movement, DIRECTION_UP);
-            speed = 120.f;
+            if(game_data->player->plane_tile->draw_position.y > 0)
+            {
+                movement = Vector2Add(movement, DIRECTION_UP);
+                speed = 120.f;
+            }
         }
-    }
-    else if(IsKeyDown(KEY_S))
-    {
-        if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
+        else if(IsKeyDown(KEY_S))
         {
-            movement = Vector2Add(movement, DIRECTION_DOWN);
-            speed = 120.f;
+            if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
+            {
+                movement = Vector2Add(movement, DIRECTION_DOWN);
+                speed = 120.f;
+            }
         }
-    }
-    else if(IsKeyDown(KEY_A))
-    {
-        if(game_data->player->plane_tile->draw_position.x > 0)
+        else if(IsKeyDown(KEY_A))
         {
-            movement = Vector2Add(movement, DIRECTION_LEFT);
-            speed = 200.f;
+            if(game_data->player->plane_tile->draw_position.x > 0)
+            {
+                movement = Vector2Add(movement, DIRECTION_LEFT);
+                speed = 200.f;
+            }
         }
-    }
-    else if(IsKeyDown(KEY_D))
-    {
-        if(game_data->player->plane_tile->draw_position.x < SCREEN_WIDTH - SPRITE_SIZE_64)
+        else if(IsKeyDown(KEY_D))
         {
-            movement = Vector2Add(movement, DIRECTION_RIGHT);
-            speed = 200.f;
+            if(game_data->player->plane_tile->draw_position.x < SCREEN_WIDTH - SPRITE_SIZE_64)
+            {
+                movement = Vector2Add(movement, DIRECTION_RIGHT);
+                speed = 200.f;
+            }
+        }
+        else
+        {
+            if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
+            {
+                movement = Vector2Add(movement, DIRECTION_DOWN);
+                speed = 80.f;
+            }
+            else
+            {
+                movement = Vector2Zero();
+                speed = 0.f;
+            }
         }
     }
     else
     {
-        if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
-        {
-            movement = Vector2Add(movement, DIRECTION_DOWN);
-            speed = 80.f;
-        }
-        else
-        {
-            movement = Vector2Zero();
-            speed = 0.f;
-        }
+        immunity_frames -= deltatime;
+        if(plane_drawn_last_frame) tile_change_texture(game_data->player->plane_tile, sprite_rects[SPRITE_NONE], ROTATION_0);
+
+        plane_drawn_last_frame = !plane_drawn_last_frame;
     }
+
+    
 
     tile_change_movement(game_data->player->plane_tile, movement, speed);
     tile_move(game_data->player->plane_tile, deltatime);
@@ -149,7 +161,11 @@ void PlayerUnload()
 
 void PlayerDamage(int damage)
 {
+    if(immunity_frames > 0) return;
+
     game_data->player->life -= damage;
+
+    immunity_frames = 3;
 
     if(game_data->player->life <= 0)
     {
