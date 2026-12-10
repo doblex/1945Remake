@@ -25,15 +25,19 @@ typedef struct
 
     SpriteID sprite;
 
+    Rectangle custom_collision;
+
     int damage;
     float speed;
 
 } Projectile_template_t;
 
 static const Projectile_template_t projectile_templates[PROJECTILE_TEMPLATE_COUNT] = {
-    {ENEMY, SPRITE_PROJECTILE, 2, 200}, //PROJECTILE_PLAYER_BASE
-    {PLAYER, SPRITE_ENEMY_PROJECTILE, 1, 200} //PROJECTILE_ENEMY_BASE
+    {ENEMY, SPRITE_PROJECTILE       , {0, 0, 0, 0}  , 2, 200},  //PROJECTILE_PLAYER_BASE
+    {PLAYER, SPRITE_ENEMY_PROJECTILE, {14, 14, 6, 6}, 1, 200}   //PROJECTILE_ENEMY_BASE
 };
+
+//280 181 288 189  - 268 169
 
 typedef struct
 {

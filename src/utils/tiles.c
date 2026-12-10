@@ -13,8 +13,16 @@ void tile_init(tile_t* tile, Texture2D texture, Rectangle draw_position)
     tile->rotation = GetRotationDegrees(ROTATION_0);
     tile->tint = WHITE;
 
+    tile->custom_collision = (Rectangle) {0,0,0,0};
+
     tile->movement_direction = Vector2Zero();
     tile->movement_speed = 0;
+    
+}
+
+void tile_add_collision(tile_t* tile, Rectangle custom_collision)
+{
+    tile->custom_collision = custom_collision;
 }
 
 void tile_move(tile_t* tile, float deltatime)
@@ -57,6 +65,28 @@ void tile_draw(tile_t* tile)
         tile->rotation,
         tile->tint
     );
+}
+
+void tile_draw_collision(tile_t* tile)
+{
+    Rectangle collision = tile_get_collision(tile);
+    DrawRectangleLines(collision.x, collision.y, collision.width, collision.height, RED);
+}
+
+Rectangle tile_get_collision(tile_t* tile)
+{
+    Rectangle collision = tile->custom_collision;
+
+    if (collision.x == 0 && collision.y == 0 &&
+    collision.width == 0 && collision.height == 0)
+    {
+        return tile->draw_position;
+    }
+
+    collision.x += tile->draw_position.x;
+    collision.y += tile->draw_position.y;
+
+    return collision;
 }
 
 bool tile_is_out_of_bounds(tile_t* tile)

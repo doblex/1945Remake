@@ -55,7 +55,8 @@ void ProjectileManagerUpdate(float deltatime)
 
         if(projectile_template.target == PLAYER)
         {
-            if(CheckCollisionRecs(projectile_tile->draw_position,game_data->player->draw_pos))
+            tile_t* player_tile = game_data->player->plane_tile;
+            if(CheckCollisionRecs(tile_get_collision(projectile_tile), tile_get_collision(player_tile)))
             {
                 PlayerDamage(projectile_template.damage);
                 ReturnProjectile(projectile);
@@ -70,7 +71,7 @@ void ProjectileManagerUpdate(float deltatime)
                 enemy_t* enemy = (enemy_t*)list_item_at(game_data->enemies, e);
                 tile_t* enemy_tile = enemy->tile;
 
-                if(CheckCollisionRecs(projectile_tile->draw_position, enemy_tile->draw_position))
+                if(CheckCollisionRecs(tile_get_collision(projectile_tile),tile_get_collision(enemy_tile)))
                 {
                     DamageEnemy(enemy, projectile_template.damage);
                     ReturnProjectile(projectile);
@@ -89,7 +90,7 @@ void ProjectileManagerDraw()
     {
         Projectile_data_t* projectile = (Projectile_data_t*)list_item_at(&projectileManager->active_pool, i);
         tile_t* projectile_tile = projectile->projectile_tile;
-
+        tile_draw_collision(projectile_tile);
         tile_draw(projectile_tile);
     }
 }
@@ -151,6 +152,7 @@ void AddNewProjectile(projectile_template template, Vector2 pos, Vector2 directi
     tile_init(projectile_tile, game_data->atlas, GetRectangleFromVector2(pos, SPRITE_SIZE_32, SPRITE_SIZE_32));
     tile_change_texture(projectile_tile, sprite_rects[projectile_template.sprite], ROTATION_0);
     tile_change_movement(projectile_tile, direction, projectile_template.speed);
+    tile_add_collision(projectile_tile, projectile_template.custom_collision);
 
     projectile->template = template;
     projectile->projectile_tile = projectile_tile;

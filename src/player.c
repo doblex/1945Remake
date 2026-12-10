@@ -31,6 +31,8 @@ void PlayerInit(Game_t* game_data_ptr)
     game_data->player->current_texture = SPRITE_PLAYER1;
     tile_change_texture(game_data->player->plane_tile, sprite_rects[game_data->player->current_texture], ROTATION_0);
 
+    tile_add_collision(game_data->player->plane_tile, (Rectangle){19, 11, 28, 40});
+
     shootingTimer = 0;
 }
 
@@ -132,6 +134,7 @@ void PlayerUpdate(float deltatime)
 
 void PlayerDraw()
 {
+    tile_draw_collision(game_data->player->plane_tile);
     tile_draw(game_data->player->plane_tile);
 }
 

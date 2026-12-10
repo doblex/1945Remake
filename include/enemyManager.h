@@ -52,7 +52,7 @@ static const enemy_template_t enemy_templates[ENEMY_TEMPLATE_COUNT] = {
     {5, 80, plane1_textures, 3, 3, 4, 90},      //PLANE1
     {10, 80, plane2_textures, 3, 1, 2, 10},     //PLANE2
     {15, 80, plane3_textures, 3, 2, 6, 180},    //PLANE3
-    {50, 80, boss_textures, 2 , 1 , 10, 360},   //BOSS1
+    {500, 80, boss_textures, 2 , 1 , 10, 360},   //BOSS1
 };
 
 typedef struct
