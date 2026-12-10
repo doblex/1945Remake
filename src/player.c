@@ -20,7 +20,7 @@ void PlayerInit(Game_t* game_data_ptr)
     game_data->player->fuel = PLAYER_MAX_FUEL;
 
     game_data->player->draw_pos.x = (SCREEN_WIDTH / 2) - (SPRITE_SIZE_64 / 2);
-    game_data->player->draw_pos.y = SCREEN_HEIGHT - SPRITE_SIZE_64;
+    game_data->player->draw_pos.y = SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64;
 
     game_data->player->draw_pos.width = SPRITE_SIZE_64;
     game_data->player->draw_pos.height = SPRITE_SIZE_64;
@@ -68,7 +68,7 @@ void PlayerUpdate(float deltatime)
     }
     else if(IsKeyDown(KEY_S))
     {
-        if(game_data->player->plane_tile->draw_position.y < SCREEN_HEIGHT - SPRITE_SIZE_64)
+        if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
         {
             movement = Vector2Add(movement, DIRECTION_DOWN);
             speed = 120.f;
@@ -92,7 +92,7 @@ void PlayerUpdate(float deltatime)
     }
     else
     {
-        if(game_data->player->plane_tile->draw_position.y < SCREEN_HEIGHT - SPRITE_SIZE_64)
+        if(game_data->player->plane_tile->draw_position.y < SCREEN_PLAYABLE_HEIGHT - SPRITE_SIZE_64)
         {
             movement = Vector2Add(movement, DIRECTION_DOWN);
             speed = 80.f;
@@ -134,7 +134,7 @@ void PlayerUpdate(float deltatime)
 
 void PlayerDraw()
 {
-    tile_draw_collision(game_data->player->plane_tile);
+    //tile_draw_collision(game_data->player->plane_tile);
     tile_draw(game_data->player->plane_tile);
 }
 

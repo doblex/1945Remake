@@ -310,3 +310,17 @@ bool Equal_enemies(void* p1, void* p2)
 
     return v1->ID == v2->ID;
 }
+
+int GetTotalPoints()
+{
+    int total = 0;
+    total += enemy_manager->killed_enemies * POINTS_ENEMY_BASE;
+    total += enemy_manager->killed_boss * POINTS_ENEMY_BOSS;
+
+    return total;
+}
+
+int GetTotalWaves()
+{
+    return enemy_manager->current_wave;
+}

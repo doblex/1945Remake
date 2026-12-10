@@ -17,10 +17,10 @@ void BackgroundInit(Game_t* game_data_ptr)
     game_data->background = (Background_t*)malloc(sizeof(Background_t));
 
     game_data->background->x = SCREEN_WIDTH / SPRITE_SIZE_32;
-    game_data->background->y = SCREEN_HEIGHT / SPRITE_SIZE_32; 
+    game_data->background->y = SCREEN_PLAYABLE_HEIGHT / SPRITE_SIZE_32; 
 
     game_data->background->tile_width = (float)SCREEN_WIDTH / game_data->background->x;
-    game_data->background->tile_height = (float)SCREEN_HEIGHT / game_data->background->y;
+    game_data->background->tile_height = (float)SCREEN_PLAYABLE_HEIGHT / game_data->background->y;
 
     game_data->background->offset = 0.0f;
     game_data->background->scroll_speed = 60.0f;
@@ -88,7 +88,7 @@ void BackgroundUpdate(float deltatime)
         {
             list_node_t* next = current->next;
             tile_t* tile = (tile_t*)current->value;
-            if(tile->draw_position.y > SCREEN_HEIGHT)
+            if(tile->draw_position.y > SCREEN_PLAYABLE_HEIGHT)
             {
                 list_remove(&game_data->background->islands, current);
                 puts("ISLAND REMOVED!");

@@ -3,7 +3,8 @@
 
 //screen
 #define SCREEN_WIDTH 800
-#define SCREEN_HEIGHT 450
+#define SCREEN_PLAYABLE_HEIGHT 450
+#define SCREEN_HEIGHT 550
 
 //poolers
 #define PROJECTILE_STARTING_POOL 20
@@ -32,5 +33,9 @@
 //player
 #define PLAYER_MAX_FUEL 200
 #define PLAYER_MAX_LIFE 5
+
+//points
+#define POINTS_ENEMY_BASE 100
+#define POINTS_ENEMY_BOSS 1000
 
 #endif //CONST_H

@@ -90,7 +90,7 @@ void ProjectileManagerDraw()
     {
         Projectile_data_t* projectile = (Projectile_data_t*)list_item_at(&projectileManager->active_pool, i);
         tile_t* projectile_tile = projectile->projectile_tile;
-        tile_draw_collision(projectile_tile);
+        //tile_draw_collision(projectile_tile);
         tile_draw(projectile_tile);
     }
 }

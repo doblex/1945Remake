@@ -6,6 +6,7 @@
 #include "player.h"
 #include "ProjectileManager.h"
 #include "enemyManager.h"
+#include "uiManager.h"
 
 #include "raylib\raylib.h"
 
@@ -56,6 +57,7 @@ int GameLoop()
     CHECK_INIT(PlayerInit(game_data));
     CHECK_INIT(EnemyManagerInit(game_data));
     CHECK_INIT(ProjectileManagerInit(game_data));
+    CHECK_INIT(UIManagerInit(game_data));
     
     
 
@@ -72,6 +74,7 @@ int GameLoop()
         PlayerUpdate(deltatime);
         EnemyManagerUpdate(deltatime);
         ProjectileManagerUpdate(deltatime);
+        UIManagerUpdate(deltatime);
 
 
         //----------------------------------------------------------------------------------
@@ -83,6 +86,7 @@ int GameLoop()
             PlayerDraw();
             EnemyManagerDraw();
             ProjectileManagerDraw();
+            UIManagerDraw();
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
@@ -92,6 +96,7 @@ int GameLoop()
     PlayerUnload();
     EnemyManagerUnload();
     ProjectileManagerUnload();
+    UIManagerUnload();
 
     GameUnload();
 

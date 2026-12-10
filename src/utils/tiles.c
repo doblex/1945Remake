@@ -94,7 +94,7 @@ bool tile_is_out_of_bounds(tile_t* tile)
     if(tile->draw_position.x < 0) return true;
     if(tile->draw_position.x > SCREEN_WIDTH) return true;
     if(tile->draw_position.y < 0) return true;
-    if(tile->draw_position.y > SCREEN_HEIGHT) return true;
+    if(tile->draw_position.y > SCREEN_PLAYABLE_HEIGHT) return true;
 
     return false;
 }

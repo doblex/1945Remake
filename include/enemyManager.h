@@ -103,6 +103,9 @@ void RemoveEnemy(enemy_t* enemy);
 
 bool Equal_enemies(void* p1, void* p2);
 
+int GetTotalPoints();
+int GetTotalWaves();
+
 static Game_t* game_data;
 static enemy_Manager_t* enemy_manager;
 
