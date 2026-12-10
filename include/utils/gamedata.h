@@ -47,6 +47,7 @@ typedef struct
 {
     Player_t* player;
     Texture2D atlas;
+    Music bg_music;
 
     list_t* enemies;
 

@@ -31,13 +31,29 @@ void InitGameAssets(Game_t* game_data)
 
 void InitGameSounds(Game_t* game_data)
 {
+    InitAudioDevice();
+    Music bg_music = LoadMusicStream("resources/background.mp3");
 
+    if(!IsMusicValid(bg_music))
+    {
+        TraceLog(LOG_ERROR, "Failed to load MUSIC: resources/background.mp3");
+        CloseWindow();
+        exit(EXIT_CODE_ERROR);
+    }
+
+    SetMusicVolume(bg_music, .5f);
+    PlayMusicStream(bg_music);
+    game_data->bg_music = bg_music;
 }
 
 void GameUnload()
 {
     game_data->player = NULL;
     UnloadTexture(game_data->atlas);
+    StopMusicStream(game_data->bg_music);
+    UnloadMusicStream(game_data->bg_music);
+
+    CloseAudioDevice();
 
     free(game_data);
 }
@@ -78,6 +94,7 @@ int GameLoop()
         ProjectileManagerUpdate(deltatime);
         UIManagerUpdate(deltatime);
         PowerupManagerUpdate(deltatime);
+        UpdateMusicStream(game_data->bg_music);
 
 
         //----------------------------------------------------------------------------------
@@ -102,6 +119,8 @@ int GameLoop()
     ProjectileManagerUnload();
     UIManagerUnload();
     PowerupManagerUnload();
+
+
 
     GameUnload();
 

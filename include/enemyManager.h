@@ -82,6 +82,8 @@ typedef struct
 
     float spawn_timer;
 
+    Sound enemy_kill;
+
     //Boss
     float noise_timer;
 

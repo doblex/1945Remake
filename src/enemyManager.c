@@ -1,13 +1,15 @@
 #include "enemyManager.h"
 
-#include <stdlib.h>
 
 #include <math.h>
+#include <stdlib.h>
 
 #include "ProjectileManager.h"
 #include "powerupManager.h"
 
 #include "utils\const.h"
+
+#include "utils\exitCodes.h"
 
 void EnemyManagerInit(Game_t* game_data_ptr)
 {
@@ -28,6 +30,16 @@ void EnemyManagerInit(Game_t* game_data_ptr)
     enemy_manager->spawn_timer = 5;
 
     enemy_manager->noise_timer = 0;
+
+    Sound exp_sound = LoadSound("resources/snd_explosion1.wav");
+
+    if (!IsSoundValid(exp_sound))
+    {
+        TraceLog(LOG_ERROR, "Failed to load Explosion sound!");
+        exit(EXIT_CODE_ERROR);
+    }
+
+    enemy_manager->enemy_kill = exp_sound;
 
     for(int i = 0; i < ENEMY_STARTING_POOL; i++)
     {
@@ -228,6 +240,8 @@ void EnemyManagerUnload()
 
     list_destroy(&enemy_manager->deactivated_enemies);
 
+    UnloadSound(enemy_manager->enemy_kill);
+
     free(enemy_manager);
 
     enemy_manager = NULL;
@@ -293,6 +307,8 @@ void DamageEnemy(enemy_t* enemy, int damage)
             enemy_manager->killed_enemies++;
             enemy_manager->enemies_before_boss--;
         }
+
+        PlaySound(enemy_manager->enemy_kill);
     }
 }
 
