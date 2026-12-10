@@ -288,6 +288,7 @@ void DamageEnemy(enemy_t* enemy, int damage)
             enemy_manager->killed_boss++;
             enemy_manager->current_wave++;
             enemy_manager->spawn_halted = false;
+            game_data->player->fuel = PLAYER_MAX_FUEL;
         }
         else
         {
