@@ -190,7 +190,6 @@ void EnemyShoot(enemy_t* enemy)
     }
 }
 
-
 void EnemyManagerDraw()
 {
     for(int i = 0; i < list_size(&enemy_manager->enemies); i++)
@@ -199,8 +198,6 @@ void EnemyManagerDraw()
         tile_t* enemy_tile = enemy->tile;
         tile_draw(enemy_tile);
     }
-
-    DrawText(TextFormat("enemies before boss: %i", enemy_manager->enemies_before_boss), 1, 1, 20, BLACK);
 }
 
 void EnemyManagerUnload()

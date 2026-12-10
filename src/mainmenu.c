@@ -1,6 +1,8 @@
 #include "mainmenu.h"
 #include "raylib\raylib.h"
 
+#include "utils\const.h"
+
 void ShowSplashScreen(void)
 {
     float timer = 0.0f;
@@ -27,10 +29,15 @@ void ShowSplashScreen(void)
         BeginDrawing();
         ClearBackground(BLACK);
 
-            DrawText("MY GAME", 300, 170, 50,
+            float base = SCREEN_WIDTH / 2;
+
+            const char* title = "1945 remake";
+            const char* subtitle = "Powered by raylib";
+
+            DrawText(title,base - MeasureText(title, 50) / 2, 170, 50,
                     Fade(RAYWHITE, alpha));
 
-            DrawText("Powered by raylib", 315, 240, 20,
+            DrawText(subtitle, base - MeasureText(subtitle, 20) / 2, 240, 20,
                     Fade(GRAY, alpha));
 
         EndDrawing();
