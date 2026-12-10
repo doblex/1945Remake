@@ -30,6 +30,8 @@ void PowerupManagerDraw();
 
 void PowerupManagerUnload();
 
+/// @brief try to spawn a powerup
+/// @param pos the position to spawn the powerup
 void TrySpawnPowerUp(Vector2 pos);
 void RemovePowerUp(powerup_t* powerup);
 

@@ -67,6 +67,10 @@ void ProjectileManagerDraw();
 
 void ProjectileManagerUnload();
 
+/// @brief add a projectile to the manager
+/// @param template the template of the projectile
+/// @param pos position to spawn the projectile
+/// @param direction direction to movew the projectile
 void AddNewProjectile(projectile_template template, Vector2 pos, Vector2 direction);
 
 void ReturnProjectile(Projectile_data_t* Projectile_ptr);

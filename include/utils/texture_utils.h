@@ -73,8 +73,16 @@ typedef enum Rotation
     ROTATION_315
 } Rotation;
 
+/// @brief Get a float number from an Rotation enum
+/// @param rotation Rotation enmu to transform
+/// @return the value in float rotation
 float GetRotationDegrees(Rotation rotation);
 
+/// @brief Get rectangle from a vector 2, passing width and height
+/// @param pos the pos of the upper-left point
+/// @param width the width of the Rectangle
+/// @param height the height of the Rectangle
+/// @return return a Rectangle with the selected dimensions
 Rectangle GetRectangleFromVector2(Vector2 pos, float width, float height);
 
 #endif //TEXTURE_UTILS_H
